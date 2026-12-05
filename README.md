@@ -145,6 +145,13 @@ The files under `home/` are the real files - editing them here is editing your l
 `home.nix` uses `mkOutOfStoreSymlink` to point paths like `~/.config/nvim` straight at `home/.config/nvim` in this repo, so the two never drift out of sync.
 You only run `./rebuild.sh` when you change something that isn't just a symlinked file, like a package list or a system default.
 
+## Claude Code plugins
+
+`home/.claude/settings.json` enables the `mattpocock-skills` plugin (it ships every skill of upstream `skills/engineering`).
+A home-manager activation step runs `home/.claude/install-plugins.sh`, which installs it with `claude plugin install` if missing, so `./bootstrap.sh` and `./rebuild.sh` leave a fresh machine with the skills.
+It is idempotent, and skips with a warning if the `claude-code` cask is not installed yet (re-run `./rebuild.sh`).
+The plugin updates itself after that.
+
 ## Optional Pi configuration
 
 Pi is an opt-in CLI, not a dependency this repository vendors. Install it from its owner with the [official Pi instructions](https://pi.dev), for example:

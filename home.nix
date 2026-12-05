@@ -57,6 +57,15 @@ in
     )
   '';
 
+  # Claude Code plugins enabled in settings.json (mattpocock-skills) are only declared there;
+  # install them so a fresh machine actually has the skills.
+  home.activation.installClaudePlugins = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    (
+      export PATH="${pkgs.jq}/bin:${pkgs.git}/bin:$PATH:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+      run ${pkgs.bash}/bin/bash ${./home/.claude/install-plugins.sh}
+    )
+  '';
+
   programs.zsh = {
     enable = true;
     autosuggestion.enable = true;      # ghost text from history
