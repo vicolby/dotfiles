@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs the Claude Code plugins that settings.json enables, so a fresh machine
-# has them. Idempotent: plugins that are already installed are skipped.
-# Run from home.nix activation; needs `claude` and `jq` on PATH.
+# has them.
+# Run from home.nix activation; needs `claude` on PATH.
 set -u
 
 plugins=(
@@ -14,12 +14,11 @@ if ! command -v claude >/dev/null 2>&1; then
   exit 0
 fi
 
-installed=$(claude plugin list --json 2>/dev/null | jq -r '.[].id' 2>/dev/null) || installed=""
+claude plugin marketplace add anthropics/claude-plugins-official || {
+  echo "warning: claude plugin marketplace add failed"
+  exit 0
+}
 
 for plugin in "${plugins[@]}"; do
-  if printf '%s\n' "$installed" | grep -Fxq "$plugin"; then
-    echo "claude plugin $plugin already installed"
-  else
-    claude plugin install "$plugin" || echo "warning: claude plugin install $plugin failed"
-  fi
+  claude plugin install "$plugin" || echo "warning: claude plugin install $plugin failed"
 done

@@ -148,7 +148,7 @@ You only run `./rebuild.sh` when you change something that isn't just a symlinke
 ## Claude Code plugins
 
 `home/.claude/settings.json` enables the `mattpocock-skills` plugin (it ships every skill of upstream `skills/engineering`).
-A home-manager activation step runs `home/.claude/install-plugins.sh`, which installs it with `claude plugin install` if missing, so `./bootstrap.sh` and `./rebuild.sh` leave a fresh machine with the skills.
+A home-manager activation step runs `home/.claude/install-plugins.sh`, which registers `anthropics/claude-plugins-official` before running `claude plugin install`, so `./bootstrap.sh` and `./rebuild.sh` leave a fresh machine with the skills.
 It is idempotent, and skips with a warning if the `claude-code` cask is not installed yet (re-run `./rebuild.sh`).
 The plugin updates itself after that.
 
